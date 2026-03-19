@@ -1,0 +1,2302 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Jollof Central | Authentic Party Jollof Rice in Benin City</title>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700;900&family=Inter:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --jollof-red: #C73E1D;
+            --burnt-orange: #E85D04;
+            --golden: #FFB700;
+            --deep-brown: #2C1810;
+            --cream: #FFF8F0;
+            --warm-gray: #F5F0EB;
+            --text-dark: #1A1A1A;
+            --success: #2ECC71;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: var(--cream);
+            color: var(--text-dark);
+            overflow-x: hidden;
+        }
+
+        /* Scroll Animation Classes */
+        .reveal {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: all 0.8s cubic-bezier(0.5, 0, 0, 1);
+        }
+
+        .reveal.active {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* Navigation */
+        nav {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            z-index: 1000;
+            padding: 1rem 5%;
+            transition: all 0.3s ease;
+            background: transparent;
+        }
+
+        nav.scrolled {
+            background: rgba(255, 248, 240, 0.98);
+            backdrop-filter: blur(10px);
+            box-shadow: 0 2px 20px rgba(0,0,0,0.1);
+            padding: 0.8rem 5%;
+        }
+
+        .nav-container {
+            max-width: 1400px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.8rem;
+            font-weight: 900;
+            color: var(--jollof-red);
+            text-decoration: none;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            transition: transform 0.3s ease;
+        }
+
+        .logo:hover {
+            transform: scale(1.05);
+        }
+
+        .logo i {
+            color: var(--golden);
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 2.5rem;
+            list-style: none;
+            align-items: center;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            color: var(--deep-brown);
+            font-weight: 600;
+            font-size: 0.95rem;
+            transition: color 0.3s ease;
+            position: relative;
+        }
+
+        .nav-links a::after {
+            content: '';
+            position: absolute;
+            bottom: -5px;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: var(--burnt-orange);
+            transition: width 0.3s ease;
+        }
+
+        .nav-links a:hover::after {
+            width: 100%;
+        }
+
+        .nav-links a:hover {
+            color: var(--jollof-red);
+        }
+
+        .order-btn {
+            background: linear-gradient(135deg, var(--jollof-red), var(--burnt-orange));
+            color: white !important;
+            padding: 0.7rem 1.5rem;
+            border-radius: 50px;
+            box-shadow: 0 4px 15px rgba(199, 62, 29, 0.3);
+            transition: all 0.3s ease !important;
+            cursor: pointer;
+            border: none;
+            font-weight: 600;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .order-btn::after {
+            display: none !important;
+        }
+
+        .order-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(199, 62, 29, 0.4);
+        }
+
+        .hamburger {
+            display: none;
+            flex-direction: column;
+            gap: 5px;
+            cursor: pointer;
+            z-index: 1001;
+        }
+
+        .hamburger span {
+            width: 25px;
+            height: 3px;
+            background: var(--deep-brown);
+            transition: all 0.3s ease;
+            border-radius: 2px;
+        }
+
+        /* Hero Section */
+        .hero {
+            min-height: 100vh;
+            background: linear-gradient(135deg, rgba(44, 24, 16, 0.7), rgba(199, 62, 29, 0.4)), 
+                        url('https://kimi-web-img.moonshot.cn/img/sisijemimah.com/ea3b296a20eafdd56735d94e2c555ef668118387.jpg');
+            background-size: cover;
+            background-position: center;
+            background-attachment: fixed;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: radial-gradient(circle, rgba(255,183,0,0.1) 0%, transparent 70%);
+            animation: pulse 15s ease-in-out infinite;
+        }
+
+        @keyframes pulse {
+            0%, 100% { transform: scale(1); opacity: 0.5; }
+            50% { transform: scale(1.1); opacity: 0.8; }
+        }
+
+        .hero-content {
+            position: relative;
+            z-index: 2;
+            max-width: 800px;
+            padding: 2rem;
+            animation: fadeInUp 1s ease;
+        }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(40px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .hero-badge {
+            display: inline-block;
+            background: var(--golden);
+            color: var(--deep-brown);
+            padding: 0.5rem 1.5rem;
+            border-radius: 50px;
+            font-weight: 700;
+            font-size: 0.9rem;
+            margin-bottom: 1.5rem;
+            box-shadow: 0 4px 15px rgba(255, 183, 0, 0.3);
+            animation: bounce 2s infinite;
+        }
+
+        @keyframes bounce {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-10px); }
+        }
+
+        .hero h1 {
+            font-family: 'Playfair Display', serif;
+            font-size: clamp(3rem, 8vw, 5rem);
+            color: white;
+            margin-bottom: 1rem;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+            line-height: 1.1;
+        }
+
+        .hero h1 span {
+            color: var(--golden);
+            position: relative;
+            display: inline-block;
+        }
+
+        .hero h1 span::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 100%;
+            height: 8px;
+            background: var(--jollof-red);
+            opacity: 0.6;
+            z-index: -1;
+            transform: skewX(-15deg);
+        }
+
+        .hero p {
+            font-size: 1.3rem;
+            color: rgba(255,255,255,0.95);
+            margin-bottom: 2rem;
+            font-weight: 300;
+        }
+
+        .hero-buttons {
+            display: flex;
+            gap: 1rem;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+
+        .btn {
+            padding: 1rem 2.5rem;
+            border-radius: 50px;
+            text-decoration: none;
+            font-weight: 700;
+            transition: all 0.3s ease;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            font-size: 1rem;
+            border: none;
+            cursor: pointer;
+            font-family: inherit;
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg, var(--jollof-red), var(--burnt-orange));
+            color: white;
+            box-shadow: 0 4px 20px rgba(199, 62, 29, 0.4);
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 30px rgba(199, 62, 29, 0.5);
+        }
+
+        .btn-secondary {
+            background: transparent;
+            color: white;
+            border: 2px solid white;
+        }
+
+        .btn-secondary:hover {
+            background: white;
+            color: var(--deep-brown);
+            transform: translateY(-3px);
+        }
+
+        .scroll-indicator {
+            position: absolute;
+            bottom: 30px;
+            left: 50%;
+            transform: translateX(-50%);
+            color: white;
+            font-size: 2rem;
+            animation: bounceDown 2s infinite;
+            cursor: pointer;
+        }
+
+        @keyframes bounceDown {
+            0%, 100% { transform: translateX(-50%) translateY(0); }
+            50% { transform: translateX(-50%) translateY(10px); }
+        }
+
+        /* Floating Cart Button */
+        .floating-cart {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            width: 60px;
+            height: 60px;
+            background: linear-gradient(135deg, var(--jollof-red), var(--burnt-orange));
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 1.5rem;
+            cursor: pointer;
+            box-shadow: 0 4px 20px rgba(199, 62, 29, 0.4);
+            z-index: 999;
+            transition: all 0.3s ease;
+            border: none;
+        }
+
+        .floating-cart:hover {
+            transform: scale(1.1) rotate(10deg);
+        }
+
+        .cart-count {
+            position: absolute;
+            top: -5px;
+            right: -5px;
+            background: var(--golden);
+            color: var(--deep-brown);
+            width: 25px;
+            height: 25px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 0.8rem;
+            font-weight: 700;
+            opacity: 0;
+            transform: scale(0);
+            transition: all 0.3s ease;
+        }
+
+        .cart-count.show {
+            opacity: 1;
+            transform: scale(1);
+        }
+
+        /* Section Styles */
+        section {
+            padding: 6rem 5%;
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        .section-header {
+            text-align: center;
+            margin-bottom: 4rem;
+        }
+
+        .section-header h2 {
+            font-family: 'Playfair Display', serif;
+            font-size: 3rem;
+            color: var(--deep-brown);
+            margin-bottom: 1rem;
+            position: relative;
+            display: inline-block;
+        }
+
+        .section-header h2::after {
+            content: '';
+            position: absolute;
+            bottom: -10px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 60px;
+            height: 4px;
+            background: linear-gradient(90deg, var(--jollof-red), var(--golden));
+            border-radius: 2px;
+        }
+
+        .section-header p {
+            color: #666;
+            font-size: 1.1rem;
+            max-width: 600px;
+            margin: 1.5rem auto 0;
+        }
+
+        /* About Section */
+        .about {
+            background: white;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .about::before {
+            content: '';
+            position: absolute;
+            top: -100px;
+            right: -100px;
+            width: 400px;
+            height: 400px;
+            background: radial-gradient(circle, rgba(255,183,0,0.1) 0%, transparent 70%);
+            border-radius: 50%;
+        }
+
+        .about-container {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 4rem;
+            align-items: center;
+        }
+
+        .about-image {
+            position: relative;
+            border-radius: 20px;
+            overflow: hidden;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.15);
+            transform: perspective(1000px) rotateY(-5deg);
+            transition: transform 0.5s ease;
+        }
+
+        .about-image:hover {
+            transform: perspective(1000px) rotateY(0deg);
+        }
+
+        .about-image img {
+            width: 100%;
+            height: 500px;
+            object-fit: cover;
+            display: block;
+        }
+
+        .about-image::after {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(to top, rgba(199,62,29,0.3), transparent);
+        }
+
+        .about-content h3 {
+            font-family: 'Playfair Display', serif;
+            font-size: 2.5rem;
+            color: var(--deep-brown);
+            margin-bottom: 1.5rem;
+        }
+
+        .about-content p {
+            font-size: 1.1rem;
+            line-height: 1.8;
+            color: #555;
+            margin-bottom: 1.5rem;
+        }
+
+        .features-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 1.5rem;
+            margin-top: 2rem;
+        }
+
+        .feature-item {
+            display: flex;
+            align-items: start;
+            gap: 1rem;
+            padding: 1rem;
+            background: var(--warm-gray);
+            border-radius: 12px;
+            transition: all 0.3s ease;
+        }
+
+        .feature-item:hover {
+            transform: translateX(5px);
+            background: white;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.1);
+        }
+
+        .feature-item i {
+            font-size: 1.5rem;
+            color: var(--jollof-red);
+            margin-top: 2px;
+        }
+
+        .feature-item h4 {
+            font-size: 1rem;
+            color: var(--deep-brown);
+            margin-bottom: 0.3rem;
+        }
+
+        .feature-item p {
+            font-size: 0.9rem;
+            margin: 0;
+            color: #777;
+        }
+
+        /* Menu Section */
+        .menu {
+            background: linear-gradient(to bottom, var(--cream), white);
+        }
+
+        .menu-categories {
+            display: flex;
+            justify-content: center;
+            gap: 1rem;
+            margin-bottom: 3rem;
+            flex-wrap: wrap;
+        }
+
+        .category-btn {
+            padding: 0.8rem 1.5rem;
+            border: 2px solid var(--warm-gray);
+            background: white;
+            border-radius: 50px;
+            cursor: pointer;
+            font-weight: 600;
+            color: var(--deep-brown);
+            transition: all 0.3s ease;
+            font-family: inherit;
+        }
+
+        .category-btn:hover,
+        .category-btn.active {
+            background: var(--jollof-red);
+            color: white;
+            border-color: var(--jollof-red);
+            transform: translateY(-2px);
+        }
+
+        .menu-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 2rem;
+        }
+
+        .menu-card {
+            background: white;
+            border-radius: 20px;
+            overflow: hidden;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.1);
+            transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            position: relative;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .menu-card:hover {
+            transform: translateY(-10px) scale(1.02);
+            box-shadow: 0 20px 60px rgba(0,0,0,0.15);
+        }
+
+        .menu-card.featured {
+            border: 3px solid var(--golden);
+            transform: scale(1.02);
+        }
+
+        .menu-card.featured:hover {
+            transform: scale(1.02) translateY(-10px);
+        }
+
+        .menu-card.hidden {
+            display: none;
+        }
+
+        .featured-badge {
+            position: absolute;
+            top: 20px;
+            right: -35px;
+            background: var(--golden);
+            color: var(--deep-brown);
+            padding: 0.5rem 3rem;
+            font-weight: 700;
+            font-size: 0.85rem;
+            transform: rotate(45deg);
+            z-index: 10;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.2);
+        }
+
+        .menu-image {
+            height: 200px;
+            overflow: hidden;
+            position: relative;
+        }
+
+        .menu-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.5s ease;
+        }
+
+        .menu-card:hover .menu-image img {
+            transform: scale(1.1);
+        }
+
+        .menu-content {
+            padding: 1.5rem;
+            flex-grow: 1;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .menu-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 0.5rem;
+        }
+
+        .menu-content h3 {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.3rem;
+            color: var(--deep-brown);
+        }
+
+        .price {
+            font-size: 1.2rem;
+            font-weight: 700;
+            color: var(--jollof-red);
+        }
+
+        .menu-content p {
+            color: #666;
+            margin-bottom: 1rem;
+            line-height: 1.6;
+            font-size: 0.95rem;
+            flex-grow: 1;
+        }
+
+        .add-to-order {
+            width: 100%;
+            padding: 0.8rem;
+            background: var(--warm-gray);
+            border: 2px solid transparent;
+            border-radius: 10px;
+            color: var(--deep-brown);
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.5rem;
+            margin-top: auto;
+        }
+
+        .add-to-order:hover {
+            background: var(--jollof-red);
+            color: white;
+            border-color: var(--jollof-red);
+            transform: scale(1.05);
+        }
+
+        .add-to-order.added {
+            background: var(--success);
+            color: white;
+        }
+
+        /* Testimonials */
+        .testimonials {
+            background: var(--deep-brown);
+            color: white;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .testimonials::before {
+            content: '"';
+            position: absolute;
+            top: -50px;
+            left: 50px;
+            font-family: 'Playfair Display', serif;
+            font-size: 400px;
+            opacity: 0.05;
+            line-height: 1;
+        }
+
+        .testimonials .section-header h2 {
+            color: white;
+        }
+
+        .testimonials-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 2rem;
+        }
+
+        .testimonial-card {
+            background: rgba(255,255,255,0.05);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255,255,255,0.1);
+            border-radius: 20px;
+            padding: 2rem;
+            position: relative;
+            transition: all 0.3s ease;
+        }
+
+        .testimonial-card:hover {
+            transform: translateY(-5px);
+            background: rgba(255,255,255,0.1);
+            border-color: var(--golden);
+        }
+
+        .stars {
+            color: var(--golden);
+            margin-bottom: 1rem;
+            font-size: 1.1rem;
+        }
+
+        .testimonial-text {
+            font-size: 1.1rem;
+            line-height: 1.8;
+            font-style: italic;
+            margin-bottom: 1.5rem;
+            color: rgba(255,255,255,0.9);
+        }
+
+        .testimonial-author {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+        }
+
+        .author-avatar {
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, var(--jollof-red), var(--burnt-orange));
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 700;
+            color: white;
+        }
+
+        .author-info h4 {
+            color: var(--golden);
+            margin-bottom: 0.2rem;
+        }
+
+        .author-info p {
+            font-size: 0.9rem;
+            color: rgba(255,255,255,0.6);
+        }
+
+        /* Gallery */
+        .gallery {
+            background: white;
+        }
+
+        .gallery-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 1rem;
+            grid-auto-rows: 250px;
+        }
+
+        .gallery-item {
+            position: relative;
+            border-radius: 15px;
+            overflow: hidden;
+            cursor: pointer;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.1);
+        }
+
+        .gallery-item:nth-child(1) {
+            grid-column: span 2;
+            grid-row: span 2;
+        }
+
+        .gallery-item:nth-child(4) {
+            grid-column: span 2;
+        }
+
+        .gallery-item img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.5s ease;
+        }
+
+        .gallery-item:hover img {
+            transform: scale(1.1);
+        }
+
+        .gallery-overlay {
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(to top, rgba(199,62,29,0.8), transparent);
+            display: flex;
+            align-items: flex-end;
+            padding: 1.5rem;
+            opacity: 0;
+            transition: opacity 0.3s ease;
+        }
+
+        .gallery-item:hover .gallery-overlay {
+            opacity: 1;
+        }
+
+        .gallery-overlay h4 {
+            color: white;
+            font-size: 1.2rem;
+            transform: translateY(20px);
+            transition: transform 0.3s ease;
+        }
+
+        .gallery-item:hover .gallery-overlay h4 {
+            transform: translateY(0);
+        }
+
+        /* Contact Section */
+        .contact {
+            background: linear-gradient(135deg, var(--warm-gray), white);
+        }
+
+        .contact-container {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 4rem;
+        }
+
+        .contact-info h3 {
+            font-family: 'Playfair Display', serif;
+            font-size: 2rem;
+            color: var(--deep-brown);
+            margin-bottom: 1.5rem;
+        }
+
+        .contact-details {
+            margin-bottom: 2rem;
+        }
+
+        .contact-item {
+            display: flex;
+            align-items: start;
+            gap: 1rem;
+            margin-bottom: 1.5rem;
+            padding: 1rem;
+            background: white;
+            border-radius: 12px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+            transition: all 0.3s ease;
+        }
+
+        .contact-item:hover {
+            transform: translateX(5px);
+            box-shadow: 0 5px 20px rgba(0,0,0,0.1);
+        }
+
+        .contact-item i {
+            font-size: 1.2rem;
+            color: var(--jollof-red);
+            margin-top: 3px;
+        }
+
+        .contact-item h4 {
+            color: var(--deep-brown);
+            margin-bottom: 0.3rem;
+            font-size: 1rem;
+        }
+
+        .contact-item p {
+            color: #666;
+            font-size: 0.95rem;
+            margin: 0;
+        }
+
+        .map-container {
+            border-radius: 20px;
+            overflow: hidden;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.15);
+            height: 100%;
+            min-height: 400px;
+            position: relative;
+        }
+
+        .map-container iframe {
+            width: 100%;
+            height: 100%;
+            border: none;
+        }
+
+        .hours-badge {
+            display: inline-block;
+            background: var(--jollof-red);
+            color: white;
+            padding: 0.5rem 1rem;
+            border-radius: 50px;
+            font-size: 0.9rem;
+            font-weight: 600;
+            margin-top: 0.5rem;
+        }
+
+        /* Order Modal */
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0,0,0,0.8);
+            z-index: 2000;
+            justify-content: center;
+            align-items: center;
+            backdrop-filter: blur(5px);
+        }
+
+        .modal.active {
+            display: flex;
+            animation: fadeIn 0.3s ease;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+
+        .modal-content {
+            background: white;
+            border-radius: 20px;
+            width: 90%;
+            max-width: 700px;
+            max-height: 90vh;
+            overflow-y: auto;
+            padding: 2rem;
+            position: relative;
+            animation: slideUp 0.4s ease;
+        }
+
+        @keyframes slideUp {
+            from {
+                transform: translateY(50px);
+                opacity: 0;
+            }
+            to {
+                transform: translateY(0);
+                opacity: 1;
+            }
+        }
+
+        .close-modal {
+            position: absolute;
+            top: 1rem;
+            right: 1rem;
+            background: none;
+            border: none;
+            font-size: 1.5rem;
+            cursor: pointer;
+            color: #666;
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.3s ease;
+        }
+
+        .close-modal:hover {
+            background: var(--warm-gray);
+            color: var(--jollof-red);
+            transform: rotate(90deg);
+        }
+
+        .modal h2 {
+            font-family: 'Playfair Display', serif;
+            color: var(--deep-brown);
+            margin-bottom: 1.5rem;
+            text-align: center;
+        }
+
+        .order-type {
+            display: flex;
+            gap: 1rem;
+            margin-bottom: 2rem;
+        }
+
+        .order-type-btn {
+            flex: 1;
+            padding: 1rem;
+            border: 2px solid var(--warm-gray);
+            background: white;
+            border-radius: 12px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            text-align: center;
+            font-family: inherit;
+            font-weight: 600;
+        }
+
+        .order-type-btn:hover,
+        .order-type-btn.active {
+            border-color: var(--jollof-red);
+            background: rgba(199, 62, 29, 0.05);
+            color: var(--jollof-red);
+        }
+
+        .order-type-btn i {
+            font-size: 1.5rem;
+            color: var(--jollof-red);
+            margin-bottom: 0.5rem;
+            display: block;
+        }
+
+        .form-group {
+            margin-bottom: 1.5rem;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 0.5rem;
+            color: var(--deep-brown);
+            font-weight: 600;
+        }
+
+        .form-group input,
+        .form-group select,
+        .form-group textarea {
+            width: 100%;
+            padding: 0.8rem 1rem;
+            border: 2px solid var(--warm-gray);
+            border-radius: 10px;
+            font-family: inherit;
+            transition: border-color 0.3s ease;
+            font-size: 1rem;
+        }
+
+        .form-group input:focus,
+        .form-group select:focus,
+        .form-group textarea:focus {
+            outline: none;
+            border-color: var(--jollof-red);
+        }
+
+        .cart-summary {
+            background: var(--warm-gray);
+            padding: 1.5rem;
+            border-radius: 12px;
+            margin-top: 1.5rem;
+            max-height: 300px;
+            overflow-y: auto;
+        }
+
+        .cart-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 0.8rem;
+            padding-bottom: 0.8rem;
+            border-bottom: 1px solid rgba(0,0,0,0.1);
+        }
+
+        .cart-item-info {
+            flex-grow: 1;
+        }
+
+        .cart-item-qty {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            margin-right: 1rem;
+        }
+
+        .qty-btn {
+            width: 25px;
+            height: 25px;
+            border-radius: 50%;
+            border: none;
+            background: white;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.2s ease;
+        }
+
+        .qty-btn:hover {
+            background: var(--jollof-red);
+            color: white;
+        }
+
+        .remove-item {
+            background: none;
+            border: none;
+            color: #999;
+            cursor: pointer;
+            font-size: 1.1rem;
+            transition: color 0.2s ease;
+        }
+
+        .remove-item:hover {
+            color: var(--jollof-red);
+        }
+
+        .cart-total {
+            display: flex;
+            justify-content: space-between;
+            font-weight: 700;
+            font-size: 1.2rem;
+            color: var(--jollof-red);
+            margin-top: 1rem;
+            padding-top: 1rem;
+            border-top: 2px solid var(--deep-brown);
+        }
+
+        /* Footer */
+        footer {
+            background: var(--deep-brown);
+            color: white;
+            padding: 4rem 5% 2rem;
+        }
+
+        .footer-content {
+            max-width: 1400px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 3rem;
+            margin-bottom: 3rem;
+        }
+
+        .footer-section h3 {
+            font-family: 'Playfair Display', serif;
+            color: var(--golden);
+            margin-bottom: 1.5rem;
+            font-size: 1.3rem;
+        }
+
+        .footer-section p,
+        .footer-section a {
+            color: rgba(255,255,255,0.7);
+            text-decoration: none;
+            line-height: 1.8;
+            transition: color 0.3s ease;
+        }
+
+        .footer-section a:hover {
+            color: var(--golden);
+        }
+
+        .social-links {
+            display: flex;
+            gap: 1rem;
+            margin-top: 1rem;
+        }
+
+        .social-links a {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            background: rgba(255,255,255,0.1);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.3s ease;
+        }
+
+        .social-links a:hover {
+            background: var(--jollof-red);
+            transform: translateY(-3px);
+        }
+
+        .footer-bottom {
+            text-align: center;
+            padding-top: 2rem;
+            border-top: 1px solid rgba(255,255,255,0.1);
+            color: rgba(255,255,255,0.5);
+            font-size: 0.9rem;
+        }
+
+        /* Mobile Responsiveness */
+        @media (max-width: 968px) {
+            .nav-links {
+                position: fixed;
+                top: 0;
+                right: -100%;
+                width: 70%;
+                height: 100vh;
+                background: var(--cream);
+                flex-direction: column;
+                padding: 6rem 2rem 2rem;
+                transition: right 0.3s ease;
+                box-shadow: -5px 0 30px rgba(0,0,0,0.1);
+            }
+
+            .nav-links.active {
+                right: 0;
+            }
+
+            .hamburger {
+                display: flex;
+            }
+
+            .hamburger.active span:nth-child(1) {
+                transform: rotate(45deg) translate(5px, 5px);
+            }
+
+            .hamburger.active span:nth-child(2) {
+                opacity: 0;
+            }
+
+            .hamburger.active span:nth-child(3) {
+                transform: rotate(-45deg) translate(7px, -6px);
+            }
+
+            .about-container,
+            .contact-container {
+                grid-template-columns: 1fr;
+            }
+
+            .about-image {
+                order: -1;
+            }
+
+            .menu-card.featured {
+                transform: scale(1);
+            }
+
+            .gallery-item:nth-child(1),
+            .gallery-item:nth-child(4) {
+                grid-column: span 1;
+                grid-row: span 1;
+            }
+
+            .floating-cart {
+                bottom: 20px;
+                right: 20px;
+                width: 50px;
+                height: 50px;
+                font-size: 1.2rem;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .hero h1 {
+                font-size: 2.5rem;
+            }
+
+            .features-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .section-header h2 {
+                font-size: 2rem;
+            }
+
+            .testimonials-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .modal-content {
+                padding: 1.5rem;
+                width: 95%;
+            }
+        }
+
+        /* Notification */
+        .notification {
+            position: fixed;
+            top: 100px;
+            right: 30px;
+            background: var(--deep-brown);
+            color: white;
+            padding: 1rem 2rem;
+            border-radius: 12px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            transform: translateX(400px);
+            transition: transform 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            z-index: 3000;
+        }
+
+        .notification.show {
+            transform: translateX(0);
+        }
+
+        .notification.success {
+            background: var(--success);
+        }
+
+        .notification i {
+            font-size: 1.2rem;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Navigation -->
+    <nav id="navbar">
+        <div class="nav-container">
+            <a href="#" class="logo">
+                <i class="fas fa-fire"></i>
+                Jollof Central
+            </a>
+            <ul class="nav-links" id="navLinks">
+                <li><a href="#home" onclick="closeMenu()">Home</a></li>
+                <li><a href="#about" onclick="closeMenu()">About</a></li>
+                <li><a href="#menu" onclick="closeMenu()">Menu</a></li>
+                <li><a href="#gallery" onclick="closeMenu()">Gallery</a></li>
+                <li><a href="#contact" onclick="closeMenu()">Contact</a></li>
+                <li><button class="order-btn" onclick="openOrderModal(); closeMenu();">
+                    <i class="fas fa-shopping-bag"></i> Order Now
+                </button></li>
+            </ul>
+            <div class="hamburger" id="hamburger" onclick="toggleMenu()">
+                <span></span>
+                <span></span>
+                <span></span>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="hero" id="home">
+        <div class="hero-content">
+            <div class="hero-badge">
+                <i class="fas fa-star"></i> Benin's Best Party Jollof
+            </div>
+            <h1>Taste the <span>Legend</span></h1>
+            <p>Authentic firewood-cooked party jollof rice that transports you straight to Lagos celebrations. Fresh, chic, and unforgettable.</p>
+            <div class="hero-buttons">
+                <button class="btn btn-primary" onclick="scrollToMenu()">
+                    <i class="fas fa-utensils"></i> View Menu
+                </button>
+                <button class="btn btn-secondary" onclick="openOrderModal()">
+                    <i class="fas fa-phone"></i> Order Now
+                </button>
+            </div>
+        </div>
+        <div class="scroll-indicator" onclick="scrollToSection('about')">
+            <i class="fas fa-chevron-down"></i>
+        </div>
+    </section>
+
+    <!-- Floating Cart Button -->
+    <button class="floating-cart" onclick="openOrderModal()" id="floatingCart">
+        <i class="fas fa-shopping-bag"></i>
+        <span class="cart-count" id="cartCount">0</span>
+    </button>
+
+    <!-- About Section -->
+    <section class="about" id="about">
+        <div class="section-header reveal">
+            <h2>Our Story</h2>
+            <p>Serving Benin City with authentic Nigerian flavors and unmatched freshness since day one.</p>
+        </div>
+        <div class="about-container">
+            <div class="about-content reveal">
+                <h3>The Heart of Party Jollof</h3>
+                <p>At Jollof Central, we don't just cook rice—we recreate the magic of Nigerian celebrations. Our firewood-cooked jollof carries that distinctive smoky flavor you can only find at the best Lagos parties.</p>
+                <p>Located in the heart of Benin City's GRA district, we've built our reputation on one simple promise: every plate served is fresh, flavorful, and made with love. No shortcuts, no compromises.</p>
+
+                <div class="features-grid">
+                    <div class="feature-item">
+                        <i class="fas fa-fire-alt"></i>
+                        <div>
+                            <h4>Firewood Cooking</h4>
+                            <p>Traditional method for authentic smoky flavor</p>
+                        </div>
+                    </div>
+                    <div class="feature-item">
+                        <i class="fas fa-leaf"></i>
+                        <div>
+                            <h4>Always Fresh</h4>
+                            <p>Cooked daily, served fresh guaranteed</p>
+                        </div>
+                    </div>
+                    <div class="feature-item">
+                        <i class="fas fa-gem"></i>
+                        <div>
+                            <h4>Chic Space</h4>
+                            <p>Modern dining with Nigerian warmth</p>
+                        </div>
+                    </div>
+                    <div class="feature-item">
+                        <i class="fas fa-tags"></i>
+                        <div>
+                            <h4>Affordable Luxury</h4>
+                            <p>Premium quality at fair prices (₦2k-4k)</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="about-image reveal">
+                <img src="https://kimi-web-img.moonshot.cn/img/thenurturingolive.com/a281482712a54d79d610f7021af48f594e451252.jpg" alt="Jollof Central Restaurant Interior">
+            </div>
+        </div>
+    </section>
+
+    <!-- Menu Section -->
+    <section class="menu" id="menu">
+        <div class="section-header reveal">
+            <h2>Our Menu</h2>
+            <p>Signature dishes that keep our customers coming back for more. Warning: Our jollof is addictive!</p>
+        </div>
+
+        <!-- Category Filters -->
+        <div class="menu-categories reveal">
+            <button class="category-btn active" onclick="filterMenu('all')">All Items</button>
+            <button class="category-btn" onclick="filterMenu('rice')">Rice Specialties</button>
+            <button class="category-btn" onclick="filterMenu('sides')">Sides & Proteins</button>
+            <button class="category-btn" onclick="filterMenu('drinks')">Drinks</button>
+        </div>
+
+        <div class="menu-grid" id="menuGrid">
+            <!-- Rice Specialties -->
+            <div class="menu-card featured reveal" data-category="rice">
+                <span class="featured-badge">BESTSELLER</span>
+                <div class="menu-image">
+                    <img src="https://kimi-web-img.moonshot.cn/img/www.preciouscore.com/29a0d1265bf83ab07e20e38ccac7f120f28ba77a.jpg" alt="Firewood Standard Jollof Rice">
+                </div>
+                <div class="menu-content">
+                    <div class="menu-header">
+                        <h3>Firewood Jollof Rice</h3>
+                        <span class="price">₦2,500</span>
+                    </div>
+                    <p>Our signature party-style jollof cooked over firewood with that authentic smoky Lagos party flavor. Served with choice of protein.</p>
+                    <button class="add-to-order" onclick="addToCart('Firewood Jollof Rice', 2500)">
+                        <i class="fas fa-plus"></i> Add to Order
+                    </button>
+                </div>
+            </div>
+
+            <div class="menu-card reveal" data-category="rice">
+                <div class="menu-image">
+                    <img src="https://kimi-web-img.moonshot.cn/img/nkechiajaeroh.com/6632fd92a88d260eb4035fba8a47f813bb3ec8bf.jpg" alt="Quality Fried Rice">
+                </div>
+                <div class="menu-content">
+                    <div class="menu-header">
+                        <h3>Quality Fried Rice</h3>
+                        <span class="price">₦2,800</span>
+                    </div>
+                    <p>Perfectly seasoned fried rice with mixed vegetables, scrambled eggs, and your choice of grilled chicken or beef.</p>
+                    <button class="add-to-order" onclick="addToCart('Quality Fried Rice', 2800)">
+                        <i class="fas fa-plus"></i> Add to Order
+                    </button>
+                </div>
+            </div>
+
+            <div class="menu-card reveal" data-category="rice">
+                <div class="menu-image">
+                    <img src="https://kimi-web-img.moonshot.cn/img/substack-post-media.s3.amazonaws.com/9b9c4ae37dcc98d5677d1f1da36bcf4a838e5f7f.png" alt="Jollof Rice with Chicken">
+                </div>
+                <div class="menu-content">
+                    <div class="menu-header">
+                        <h3>Jollof & Chicken Combo</h3>
+                        <span class="price">₦3,500</span>
+                    </div>
+                    <p>Generous portion of our famous jollof rice served with perfectly grilled chicken thighs and plantain.</p>
+                    <button class="add-to-order" onclick="addToCart('Jollof & Chicken Combo', 3500)">
+                        <i class="fas fa-plus"></i> Add to Order
+                    </button>
+                </div>
+            </div>
+
+            <div class="menu-card reveal" data-category="rice">
+                <div class="menu-image">
+                    <img src="https://kimi-web-img.moonshot.cn/img/www.seriouseats.com/9d27f7d39d058192fc96e7e5540011d688469afa.JPG" alt="Coconut Rice">
+                </div>
+                <div class="menu-content">
+                    <div class="menu-header">
+                        <h3>Coconut Rice Special</h3>
+                        <span class="price">₦2,800</span>
+                    </div>
+                    <p>Fragrant rice cooked in coconut milk with spices, served with shredded chicken and vegetables. A tropical delight!</p>
+                    <button class="add-to-order" onclick="addToCart('Coconut Rice Special', 2800)">
+                        <i class="fas fa-plus"></i> Add to Order
+                    </button>
+                </div>
+            </div>
+
+            <div class="menu-card reveal" data-category="rice">
+                <div class="menu-image">
+                    <img src="https://kimi-web-img.moonshot.cn/img/eleanorsdish.com/df50f5ebe4c5dd488c02a83d3351965250a5dccf.jpg" alt="Rice & Beans">
+                </div>
+                <div class="menu-content">
+                    <div class="menu-header">
+                        <h3>Rice & Beans (Waakye Style)</h3>
+                        <span class="price">₦2,200</span>
+                    </div>
+                    <p>Perfect blend of rice and beans cooked together, served with stew, spaghetti, and fried plantain.</p>
+                    <button class="add-to-order" onclick="addToCart('Rice & Beans', 2200)">
+                        <i class="fas fa-plus"></i> Add to Order
+                    </button>
+                </div>
+            </div>
+
+            <div class="menu-card reveal" data-category="rice">
+                <div class="menu-image">
+                    <img src="https://kimi-web-img.moonshot.cn/img/weeatatlast.com/c1c7934dd7b61244c921515a7a1dd47db102fec6.jpg" alt="Seafood Rice">
+                </div>
+                <div class="menu-content">
+                    <div class="menu-header">
+                        <h3>Seafood Jollof Deluxe</h3>
+                        <span class="price">₦4,500</span>
+                    </div>
+                    <p>Premium jollof rice loaded with prawns, calamari, and fish fillets. For seafood lovers!</p>
+                    <button class="add-to-order" onclick="addToCart('Seafood Jollof Deluxe', 4500)">
+                        <i class="fas fa-plus"></i> Add to Order
+                    </button>
+                </div>
+            </div>
+
+            <!-- Sides & Proteins -->
+            <div class="menu-card reveal" data-category="sides">
+                <div class="menu-image">
+                    <img src="https://images.unsplash.com/photo-1604908176997-125f25cc6f3d?w=800&auto=format&fit=crop&q=60&ixlib=rb-4.0.3" alt="Grilled Chicken">
+                </div>
+                <div class="menu-content">
+                    <div class="menu-header">
+                        <h3>Grilled Chicken (2 pcs)</h3>
+                        <span class="price">₦1,500</span>
+                    </div>
+                    <p>Marinated chicken thighs grilled to perfection with our secret spice blend.</p>
+                    <button class="add-to-order" onclick="addToCart('Grilled Chicken (2 pcs)', 1500)">
+                        <i class="fas fa-plus"></i> Add to Order
+                    </button>
+                </div>
+            </div>
+
+            <div class="menu-card reveal" data-category="sides">
+                <div class="menu-image">
+                    <img src="https://images.unsplash.com/photo-1529193591184-b1d580690dd0?w=800&auto=format&fit=crop&q=60&ixlib=rb-4.0.3" alt="Fried Plantain">
+                </div>
+                <div class="menu-content">
+                    <div class="menu-header">
+                        <h3>Sweet Fried Plantain (Dodo)</h3>
+                        <span class="price">₦800</span>
+                    </div>
+                    <p>Ripe plantains fried until caramelized and sweet. Perfect side for any rice dish.</p>
+                    <button class="add-to-order" onclick="addToCart('Fried Plantain', 800)">
+                        <i class="fas fa-plus"></i> Add to Order
+                    </button>
+                </div>
+            </div>
+
+            <div class="menu-card reveal" data-category="sides">
+                <div class="menu-image">
+                    <img src="https://images.unsplash.com/photo-1546069901-ba9599a7e63c?w=800&auto=format&fit=crop&q=60&ixlib=rb-4.0.3" alt="Coleslaw">
+                </div>
+                <div class="menu-content">
+                    <div class="menu-header">
+                        <h3>Fresh Coleslaw</h3>
+                        <span class="price">₦600</span>
+                    </div>
+                    <p>Crisp cabbage and carrots in creamy dressing. The classic jollof companion.</p>
+                    <button class="add-to-order" onclick="addToCart('Fresh Coleslaw', 600)">
+                        <i class="fas fa-plus"></i> Add to Order
+                    </button>
+                </div>
+            </div>
+
+            <div class="menu-card reveal" data-category="sides">
+                <div class="menu-image">
+                    <img src="https://images.unsplash.com/photo-1564834724105-918b73d1b9e0?w=800&auto=format&fit=crop&q=60&ixlib=rb-4.0.3" alt="Meat Pie">
+                </div>
+                <div class="menu-content">
+                    <div class="menu-header">
+                        <h3>Homemade Meat Pie</h3>
+                        <span class="price">₦700</span>
+                    </div>
+                    <p>Flaky pastry filled with seasoned minced meat and vegetables. Baked fresh daily.</p>
+                    <button class="add-to-order" onclick="addToCart('Meat Pie', 700)">
+                        <i class="fas fa-plus"></i> Add to Order
+                    </button>
+                </div>
+            </div>
+
+            <div class="menu-card reveal" data-category="sides">
+                <div class="menu-image">
+                    <img src="https://images.unsplash.com/photo-1432139509613-5c4255815697?w=800&auto=format&fit=crop&q=60&ixlib=rb-4.0.3" alt="Moin Moin">
+                </div>
+                <div class="menu-content">
+                    <div class="menu-header">
+                        <h3>Moin Moin (Bean Pudding)</h3>
+                        <span class="price">₦500</span>
+                    </div>
+                    <p>Steamed bean pudding with eggs and fish. A nutritious Nigerian classic.</p>
+                    <button class="add-to-order" onclick="addToCart('Moin Moin', 500)">
+                        <i class="fas fa-plus"></i> Add to Order
+                    </button>
+                </div>
+            </div>
+
+            <div class="menu-card reveal" data-category="sides">
+                <div class="menu-image">
+                    <img src="https://images.unsplash.com/photo-1596560548464-f010549b84d7?w=800&auto=format&fit=crop&q=60&ixlib=rb-4.0.3" alt="Peppered Snail">
+                </div>
+                <div class="menu-content">
+                    <div class="menu-header">
+                        <h3>Peppered Snails (5 pcs)</h3>
+                        <span class="price">₦3,000</span>
+                    </div>
+                    <p>Tender snails sautéed in spicy pepper sauce. A delicacy for the adventurous!</p>
+                    <button class="add-to-order" onclick="addToCart('Peppered Snails', 3000)">
+                        <i class="fas fa-plus"></i> Add to Order
+                    </button>
+                </div>
+            </div>
+
+            <!-- Drinks -->
+            <div class="menu-card reveal" data-category="drinks">
+                <div class="menu-image">
+                    <img src="https://images.unsplash.com/photo-1621263764928-df1444c5e859?w=800&auto=format&fit=crop&q=60&ixlib=rb-4.0.3" alt="Chapman">
+                </div>
+                <div class="menu-content">
+                    <div class="menu-header">
+                        <h3>Chapman Cocktail</h3>
+                        <span class="price">₦1,200</span>
+                    </div>
+                    <p>Refreshing Nigerian mocktail with grenadine, Fanta, Sprite, and citrus slices.</p>
+                    <button class="add-to-order" onclick="addToCart('Chapman Cocktail', 1200)">
+                        <i class="fas fa-plus"></i> Add to Order
+                    </button>
+                </div>
+            </div>
+
+            <div class="menu-card reveal" data-category="drinks">
+                <div class="menu-image">
+                    <img src="https://images.unsplash.com/photo-1544145945-f90425340c7e?w=800&auto=format&fit=crop&q=60&ixlib=rb-4.0.3" alt="Zobo">
+                </div>
+                <div class="menu-content">
+                    <div class="menu-header">
+                        <h3>Fresh Zobo Drink</h3>
+                        <span class="price">₦600</span>
+                    </div>
+                    <p>Homemade hibiscus tea with ginger and pineapple. Served chilled.</p>
+                    <button class="add-to-order" onclick="addToCart('Zobo Drink', 600)">
+                        <i class="fas fa-plus"></i> Add to Order
+                    </button>
+                </div>
+            </div>
+
+            <div class="menu-card reveal" data-category="drinks">
+                <div class="menu-image">
+                    <img src="https://images.unsplash.com/photo-1621506289937-a8e4df240d0b?w=800&auto=format&fit=crop&q=60&ixlib=rb-4.0.3" alt="Fruit Juice">
+                </div>
+                <div class="menu-content">
+                    <div class="menu-header">
+                        <h3>Fresh Fruit Juice</h3>
+                        <span class="price">₦1,000</span>
+                    </div>
+                    <p>Choice of orange, pineapple, or watermelon. Freshly squeezed.</p>
+                    <button class="add-to-order" onclick="addToCart('Fresh Fruit Juice', 1000)">
+                        <i class="fas fa-plus"></i> Add to Order
+                    </button>
+                </div>
+            </div>
+
+            <div class="menu-card reveal" data-category="drinks">
+                <div class="menu-image">
+                    <img src="https://images.unsplash.com/photo-1527960471264-932f39eb5846?w=800&auto=format&fit=crop&q=60&ixlib=rb-4.0.3" alt="Soft Drinks">
+                </div>
+                <div class="menu-content">
+                    <div class="menu-header">
+                        <h3>Soft Drinks (Coke, Fanta, Sprite)</h3>
+                        <span class="price">₦400</span>
+                    </div>
+                    <p>Chilled canned soft drinks. The perfect refreshment.</p>
+                    <button class="add-to-order" onclick="addToCart('Soft Drink', 400)">
+                        <i class="fas fa-plus"></i> Add to Order
+                    </button>
+                </div>
+            </div>
+
+            <div class="menu-card reveal" data-category="drinks">
+                <div class="menu-image">
+                    <img src="https://images.unsplash.com/photo-1556679343-c7306c1976bc?w=800&auto=format&fit=crop&q=60&ixlib=rb-4.0.3" alt="Water">
+                </div>
+                <div class="menu-content">
+                    <div class="menu-header">
+                        <h3>Bottled Water</h3>
+                        <span class="price">₦300</span>
+                    </div>
+                    <p>Pure bottled water to cleanse your palate.</p>
+                    <button class="add-to-order" onclick="addToCart('Bottled Water', 300)">
+                        <i class="fas fa-plus"></i> Add to Order
+                    </button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Testimonials -->
+    <section class="testimonials" id="testimonials">
+        <div class="section-header reveal">
+            <h2>What Customers Say</h2>
+            <p style="color: rgba(255,255,255,0.8);">Real reviews from our satisfied customers in Benin City</p>
+        </div>
+        <div class="testimonials-grid">
+            <div class="testimonial-card reveal">
+                <div class="stars">
+                    <i class="fas fa-star"></i>
+                    <i class="fas fa-star"></i>
+                    <i class="fas fa-star"></i>
+                    <i class="fas fa-star"></i>
+                    <i class="fas fa-star"></i>
+                </div>
+                <p class="testimonial-text">"Gosh, the jollof rice is the best I've had in Benin! Tastes exactly like party jollof in Lagos Party. I'll always recommend buying two plates, so you don't go home regretting like I did."</p>
+                <div class="testimonial-author">
+                    <div class="author-avatar">AL</div>
+                    <div class="author-info">
+                        <h4>Andy Lisa</h4>
+                        <p>Loyal Customer</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="testimonial-card reveal">
+                <div class="stars">
+                    <i class="fas fa-star"></i>
+                    <i class="fas fa-star"></i>
+                    <i class="fas fa-star"></i>
+                    <i class="fas fa-star"></i>
+                    <i class="fas fa-star"></i>
+                </div>
+                <p class="testimonial-text">"A very chic space, with very affordable and nicely prepared meals. Specifically liked their firewood standard jollof rice and their quality fried rice."</p>
+                <div class="testimonial-author">
+                    <div class="author-avatar">B</div>
+                    <div class="author-info">
+                        <h4>Babalola</h4>
+                        <p>Food Enthusiast</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="testimonial-card reveal">
+                <div class="stars">
+                    <i class="fas fa-star"></i>
+                    <i class="fas fa-star"></i>
+                    <i class="fas fa-star"></i>
+                    <i class="fas fa-star"></i>
+                    <i class="fas fa-star"></i>
+                </div>
+                <p class="testimonial-text">"The food here is always fresh. That's a win, I've been here like 5 times and the food is always fresh. Consistency is key and they have it!"</p>
+                <div class="testimonial-author">
+                    <div class="author-avatar">OU</div>
+                    <div class="author-info">
+                        <h4>Osazuwa Urhoghide</h4>
+                        <p>Regular Visitor</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Gallery Section -->
+    <section class="gallery" id="gallery">
+        <div class="section-header reveal">
+            <h2>Food Gallery</h2>
+            <p>Take a peek at our delicious offerings and chic dining space</p>
+        </div>
+        <div class="gallery-grid">
+            <div class="gallery-item reveal" onclick="openLightbox(this)">
+                <img src="https://kimi-web-img.moonshot.cn/img/sisijemimah.com/ea3b296a20eafdd56735d94e2c555ef668118387.jpg" alt="Signature Jollof Platter">
+                <div class="gallery-overlay">
+                    <h4>Signature Jollof Platter</h4>
+                </div>
+            </div>
+            <div class="gallery-item reveal" onclick="openLightbox(this)">
+                <img src="https://kimi-web-img.moonshot.cn/img/nkechiajaeroh.com/6632fd92a88d260eb4035fba8a47f813bb3ec8bf.jpg" alt="Fried Rice Special">
+                <div class="gallery-overlay">
+                    <h4>Quality Fried Rice</h4>
+                </div>
+            </div>
+            <div class="gallery-item reveal" onclick="openLightbox(this)">
+                <img src="https://kimi-web-img.moonshot.cn/img/weeatatlast.com/c1c7934dd7b61244c921515a7a1dd47db102fec6.jpg" alt="Jollof with Coleslaw">
+                <div class="gallery-overlay">
+                    <h4>Classic Serving</h4>
+                </div>
+            </div>
+            <div class="gallery-item reveal" onclick="openLightbox(this)">
+                <img src="https://kimi-web-img.moonshot.cn/img/eleanorsdish.com/df50f5ebe4c5dd488c02a83d3351965250a5dccf.jpg" alt="Party Jollof Style">
+                <div class="gallery-overlay">
+                    <h4>Party Style Presentation</h4>
+                </div>
+            </div>
+            <div class="gallery-item reveal" onclick="openLightbox(this)">
+                <img src="https://kimi-web-img.moonshot.cn/img/d5mag.com/3ecf3e16f0c92d3553b27bf1500f18b175d2884a.jpg" alt="Restaurant Interior">
+                <div class="gallery-overlay">
+                    <h4>Our Chic Dining Space</h4>
+                </div>
+            </div>
+            <div class="gallery-item reveal" onclick="openLightbox(this)">
+                <img src="https://kimi-web-img.moonshot.cn/img/thenurturingolive.com/a281482712a54d79d610f7021af48f594e451252.jpg" alt="Fresh Preparation">
+                <div class="gallery-overlay">
+                    <h4>Fresh Daily Preparation</h4>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section class="contact" id="contact">
+        <div class="section-header reveal">
+            <h2>Visit Us</h2>
+            <p>Come experience the best jollof rice in Benin City</p>
+        </div>
+        <div class="contact-container">
+            <div class="contact-info reveal">
+                <h3>Get in Touch</h3>
+                <div class="contact-details">
+                    <div class="contact-item">
+                        <i class="fas fa-map-marker-alt"></i>
+                        <div>
+                            <h4>Address</h4>
+                            <p>86 Adesuwa Rd, GRA<br>Benin City 300102, Edo, Nigeria</p>
+                            <span class="hours-badge">Open Daily until 8:00 PM</span>
+                        </div>
+                    </div>
+                    <div class="contact-item">
+                        <i class="fas fa-phone"></i>
+                        <div>
+                            <h4>Phone</h4>
+                            <p><a href="tel:08054644895" style="color: inherit; text-decoration: none;">0805 464 4895</a></p>
+                        </div>
+                    </div>
+                    <div class="contact-item">
+                        <i class="fas fa-clock"></i>
+                        <div>
+                            <h4>Opening Hours</h4>
+                            <p>Monday - Sunday: 11:00 AM - 8:00 PM</p>
+                        </div>
+                    </div>
+                    <div class="contact-item">
+                        <i class="fas fa-map-pin"></i>
+                        <div>
+                            <h4>Google Maps Plus Code</h4>
+                            <p>8J28+WM Benin City</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="map-container reveal">
+                <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3966.1234567890123!2d5.6234!3d6.3333!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x0%3A0x0!2zNsKwMTknNTkuOSJOIDXCsDM3JzI0LjMiRQ!5e0!3m2!1sen!2sng!4v1234567890123!5m2!1sen!2sng" 
+                    allowfullscreen="" 
+                    loading="lazy">
+                </iframe>
+            </div>
+        </div>
+    </section>
+
+    <!-- Order Modal -->
+    <div class="modal" id="orderModal">
+        <div class="modal-content">
+            <button class="close-modal" onclick="closeOrderModal()">
+                <i class="fas fa-times"></i>
+            </button>
+            <h2><i class="fas fa-shopping-bag" style="color: var(--jollof-red);"></i> Your Order</h2>
+
+            <div class="order-type">
+                <button class="order-type-btn active" onclick="selectOrderType('delivery', this)">
+                    <i class="fas fa-motorcycle"></i>
+                    <div>Delivery</div>
+                </button>
+                <button class="order-type-btn" onclick="selectOrderType('pickup', this)">
+                    <i class="fas fa-store"></i>
+                    <div>Pick Up</div>
+                </button>
+            </div>
+
+            <form id="orderForm" onsubmit="submitOrder(event)">
+                <div class="form-group">
+                    <label>Your Name *</label>
+                    <input type="text" id="customerName" required placeholder="Enter your full name">
+                </div>
+                <div class="form-group">
+                    <label>Phone Number *</label>
+                    <input type="tel" id="customerPhone" required placeholder="0805 464 4895">
+                </div>
+                <div class="form-group" id="addressGroup">
+                    <label>Delivery Address *</label>
+                    <textarea id="deliveryAddress" rows="3" placeholder="Enter your delivery address in Benin City"></textarea>
+                </div>
+                <div class="form-group">
+                    <label>Special Instructions</label>
+                    <textarea rows="2" placeholder="Any allergies or special requests?"></textarea>
+                </div>
+
+                <div class="cart-summary" id="cartSummary">
+                    <h4 style="margin-bottom: 1rem; color: var(--deep-brown);">
+                        <i class="fas fa-list"></i> Order Items
+                    </h4>
+                    <div id="cartItems">
+                        <p style="color: #999; text-align: center; padding: 2rem;">
+                            <i class="fas fa-shopping-basket" style="font-size: 2rem; margin-bottom: 0.5rem; display: block;"></i>
+                            Your cart is empty. Browse our menu and add items!
+                        </p>
+                    </div>
+                    <div class="cart-total" id="cartTotal" style="display: none;">
+                        <span>Total Amount</span>
+                        <span id="totalAmount">₦0</span>
+                    </div>
+                </div>
+
+                <button type="submit" class="btn btn-primary" style="width: 100%; margin-top: 1.5rem;" id="submitOrderBtn" disabled>
+                    <i class="fas fa-check"></i> Place Order
+                </button>
+            </form>
+        </div>
+    </div>
+
+    <!-- Notification -->
+    <div class="notification" id="notification">
+        <i class="fas fa-check-circle"></i>
+        <span id="notificationText">Item added to order!</span>
+    </div>
+
+    <!-- Footer -->
+    <footer>
+        <div class="footer-content">
+            <div class="footer-section">
+                <h3>Jollof Central</h3>
+                <p>Bringing the authentic taste of Lagos party jollof to Benin City. Fresh, chic, and always delicious.</p>
+                <div class="social-links">
+                    <a href="#"><i class="fab fa-facebook-f"></i></a>
+                    <a href="#"><i class="fab fa-instagram"></i></a>
+                    <a href="#"><i class="fab fa-twitter"></i></a>
+                    <a href="#"><i class="fab fa-whatsapp"></i></a>
+                </div>
+            </div>
+            <div class="footer-section">
+                <h3>Quick Links</h3>
+                <p><a href="#about">About Us</a></p>
+                <p><a href="#menu">Our Menu</a></p>
+                <p><a href="#gallery">Gallery</a></p>
+                <p><a href="#contact">Contact</a></p>
+            </div>
+            <div class="footer-section">
+                <h3>Contact Info</h3>
+                <p><i class="fas fa-map-marker-alt"></i> 86 Adesuwa Rd, GRA, Benin City</p>
+                <p><i class="fas fa-phone"></i> 0805 464 4895</p>
+                <p><i class="fas fa-envelope"></i> info@jollofcentral.com</p>
+                <p><i class="fas fa-clock"></i> Open Daily: 11AM - 8PM</p>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2026 Jollof Central. All rights reserved. | Designed with <i class="fas fa-heart" style="color: var(--jollof-red);"></i> for Benin City</p>
+        </div>
+    </footer>
+
+    <script>
+        // Cart State
+        let cart = [];
+        let currentCategory = 'all';
+
+        // Navbar scroll effect
+        window.addEventListener('scroll', () => {
+            const navbar = document.getElementById('navbar');
+            if (window.scrollY > 50) {
+                navbar.classList.add('scrolled');
+            } else {
+                navbar.classList.remove('scrolled');
+            }
+        });
+
+        // Mobile menu functions
+        function toggleMenu() {
+            const hamburger = document.getElementById('hamburger');
+            const navLinks = document.getElementById('navLinks');
+            hamburger.classList.toggle('active');
+            navLinks.classList.toggle('active');
+        }
+
+        function closeMenu() {
+            const hamburger = document.getElementById('hamburger');
+            const navLinks = document.getElementById('navLinks');
+            hamburger.classList.remove('active');
+            navLinks.classList.remove('active');
+        }
+
+        // Smooth scroll functions
+        function scrollToSection(sectionId) {
+            document.getElementById(sectionId).scrollIntoView({ behavior: 'smooth' });
+        }
+
+        function scrollToMenu() {
+            document.getElementById('menu').scrollIntoView({ behavior: 'smooth' });
+        }
+
+        // Scroll reveal animation
+        const revealElements = document.querySelectorAll('.reveal');
+
+        const revealOnScroll = () => {
+            revealElements.forEach(element => {
+                const windowHeight = window.innerHeight;
+                const elementTop = element.getBoundingClientRect().top;
+                const elementVisible = 100;
+
+                if (elementTop < windowHeight - elementVisible) {
+                    element.classList.add('active');
+                }
+            });
+        };
+
+        window.addEventListener('scroll', revealOnScroll);
+        revealOnScroll(); // Trigger once on load
+
+        // Menu Filter
+        function filterMenu(category) {
+            currentCategory = category;
+            const buttons = document.querySelectorAll('.category-btn');
+            const cards = document.querySelectorAll('.menu-card');
+
+            buttons.forEach(btn => btn.classList.remove('active'));
+            event.target.classList.add('active');
+
+            cards.forEach(card => {
+                if (category === 'all' || card.dataset.category === category) {
+                    card.classList.remove('hidden');
+                    setTimeout(() => {
+                        card.style.opacity = '1';
+                        card.style.transform = 'translateY(0)';
+                    }, 10);
+                } else {
+                    card.style.opacity = '0';
+                    card.style.transform = 'translateY(20px)';
+                    setTimeout(() => card.classList.add('hidden'), 300);
+                }
+            });
+        }
+
+        // Order Modal Functions
+        function openOrderModal() {
+            document.getElementById('orderModal').classList.add('active');
+            document.body.style.overflow = 'hidden';
+            updateCartDisplay();
+        }
+
+        function closeOrderModal() {
+            document.getElementById('orderModal').classList.remove('active');
+            document.body.style.overflow = 'auto';
+        }
+
+        function selectOrderType(type, btn) {
+            document.querySelectorAll('.order-type-btn').forEach(b => b.classList.remove('active'));
+            btn.classList.add('active');
+
+            const addressGroup = document.getElementById('addressGroup');
+            const addressInput = document.getElementById('deliveryAddress');
+
+            if (type === 'pickup') {
+                addressGroup.style.display = 'none';
+                addressInput.required = false;
+            } else {
+                addressGroup.style.display = 'block';
+                addressInput.required = true;
+            }
+        }
+
+        // Cart Functions
+        function addToCart(itemName, price) {
+            const existingItem = cart.find(item => item.name === itemName);
+            if (existingItem) {
+                existingItem.quantity += 1;
+            } else {
+                cart.push({ name: itemName, price: price, quantity: 1 });
+            }
+            updateCartDisplay();
+            updateFloatingCart();
+            showNotification(itemName + ' added to order!');
+
+            // Visual feedback on button
+            const buttons = document.querySelectorAll('.add-to-order');
+            buttons.forEach(btn => {
+                if (btn.textContent.includes(itemName) || btn.getAttribute('onclick').includes(itemName)) {
+                    btn.classList.add('added');
+                    btn.innerHTML = '<i class="fas fa-check"></i> Added!';
+                    setTimeout(() => {
+                        btn.classList.remove('added');
+                        btn.innerHTML = '<i class="fas fa-plus"></i> Add to Order';
+                    }, 1500);
+                }
+            });
+        }
+
+        function removeFromCart(index) {
+            cart.splice(index, 1);
+            updateCartDisplay();
+            updateFloatingCart();
+        }
+
+        function updateQuantity(index, change) {
+            cart[index].quantity += change;
+            if (cart[index].quantity <= 0) {
+                removeFromCart(index);
+            } else {
+                updateCartDisplay();
+                updateFloatingCart();
+            }
+        }
+
+        function updateCartDisplay() {
+            const cartItems = document.getElementById('cartItems');
+            const cartTotal = document.getElementById('cartTotal');
+            const totalAmount = document.getElementById('totalAmount');
+            const submitBtn = document.getElementById('submitOrderBtn');
+
+            if (cart.length === 0) {
+                cartItems.innerHTML = `
+                    <p style="color: #999; text-align: center; padding: 2rem;">
+                        <i class="fas fa-shopping-basket" style="font-size: 2rem; margin-bottom: 0.5rem; display: block;"></i>
+                        Your cart is empty. Browse our menu and add items!
+                    </p>
+                `;
+                cartTotal.style.display = 'none';
+                submitBtn.disabled = true;
+                return;
+            }
+
+            let html = '';
+            let total = 0;
+
+            cart.forEach((item, index) => {
+                html += `
+                    <div class="cart-item">
+                        <div class="cart-item-info">
+                            <strong>${item.name}</strong>
+                            <div style="color: var(--jollof-red); font-weight: 600;">₦${item.price.toLocaleString()}</div>
+                        </div>
+                        <div class="cart-item-qty">
+                            <button type="button" class="qty-btn" onclick="updateQuantity(${index}, -1)">-</button>
+                            <span style="font-weight: 600; min-width: 20px; text-align: center;">${item.quantity}</span>
+                            <button type="button" class="qty-btn" onclick="updateQuantity(${index}, 1)">+</button>
+                        </div>
+                        <button type="button" class="remove-item" onclick="removeFromCart(${index})">
+                            <i class="fas fa-trash"></i>
+                        </button>
+                    </div>
+                `;
+                total += item.price * item.quantity;
+            });
+
+            cartItems.innerHTML = html;
+            totalAmount.textContent = '₦' + total.toLocaleString();
+            cartTotal.style.display = 'flex';
+            submitBtn.disabled = false;
+        }
+
+        function updateFloatingCart() {
+            const cartCount = document.getElementById('cartCount');
+            const totalItems = cart.reduce((sum, item) => sum + item.quantity, 0);
+
+            if (totalItems > 0) {
+                cartCount.textContent = totalItems;
+                cartCount.classList.add('show');
+            } else {
+                cartCount.classList.remove('show');
+            }
+        }
+
+        function submitOrder(e) {
+            e.preventDefault();
+            if (cart.length === 0) {
+                showNotification('Please add items to your order first!');
+                return;
+            }
+
+            const name = document.getElementById('customerName').value;
+            const phone = document.getElementById('customerPhone').value;
+            const address = document.getElementById('deliveryAddress').value;
+            const isDelivery = document.querySelector('.order-type-btn.active').textContent.includes('Delivery');
+
+            let total = cart.reduce((sum, item) => sum + (item.price * item.quantity), 0);
+
+            // Create order summary
+            let orderSummary = `*NEW ORDER - JOLLOF CENTRAL*%0A%0A`;
+            orderSummary += `*Customer:* ${name}%0A`;
+            orderSummary += `*Phone:* ${phone}%0A`;
+            orderSummary += `*Type:* ${isDelivery ? 'Delivery' : 'Pick Up'}%0A`;
+            if (isDelivery) {
+                orderSummary += `*Address:* ${address}%0A`;
+            }
+            orderSummary += `%0A*Order Items:*%0A`;
+
+            cart.forEach(item => {
+                orderSummary += `- ${item.name} x${item.quantity} = ₦${(item.price * item.quantity).toLocaleString()}%0A`;
+            });
+
+            orderSummary += `%0A*Total: ₦${total.toLocaleString()}*`;
+
+            // Open WhatsApp with order
+            const whatsappUrl = `https://wa.me/2348054644895?text=${orderSummary}`;
+            window.open(whatsappUrl, '_blank');
+
+            showNotification('Order sent! Redirecting to WhatsApp...', true);
+
+            // Reset cart
+            setTimeout(() => {
+                cart = [];
+                updateCartDisplay();
+                updateFloatingCart();
+                closeOrderModal();
+                document.getElementById('orderForm').reset();
+            }, 2000);
+        }
+
+        function showNotification(message, isSuccess = false) {
+            const notification = document.getElementById('notification');
+            const notificationText = document.getElementById('notificationText');
+            notificationText.textContent = message;
+
+            if (isSuccess) {
+                notification.classList.add('success');
+            } else {
+                notification.classList.remove('success');
+            }
+
+            notification.classList.add('show');
+
+            setTimeout(() => {
+                notification.classList.remove('show');
+            }, 3000);
+        }
+
+        // Lightbox for gallery
+        function openLightbox(element) {
+            const img = element.querySelector('img');
+            const lightbox = document.createElement('div');
+            lightbox.style.cssText = `
+                position: fixed;
+                top: 0;
+                left: 0;
+                width: 100%;
+                height: 100%;
+                background: rgba(0,0,0,0.9);
+                display: flex;
+                align-items: center;
+                justify-content: center;
+                z-index: 3000;
+                cursor: pointer;
+                padding: 20px;
+            `;
+            lightbox.innerHTML = `
+                <img src="${img.src}" style="max-width: 90%; max-height: 90%; object-fit: contain; border-radius: 10px; box-shadow: 0 20px 60px rgba(0,0,0,0.5);">
+                <button style="position: absolute; top: 20px; right: 20px; background: white; border: none; width: 40px; height: 40px; border-radius: 50%; cursor: pointer; font-size: 1.2rem;">
+                    <i class="fas fa-times"></i>
+                </button>
+            `;
+            lightbox.onclick = (e) => {
+                if (e.target === lightbox || e.target.tagName === 'BUTTON' || e.target.tagName === 'I') {
+                    lightbox.remove();
+                }
+            };
+            document.body.appendChild(lightbox);
+        }
+
+        // Close modal on outside click
+        document.getElementById('orderModal').addEventListener('click', (e) => {
+            if (e.target === e.currentTarget) {
+                closeOrderModal();
+            }
+        });
+
+        // Escape key to close modal
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'Escape') {
+                closeOrderModal();
+            }
+        });
+    </script>
+</body>
+</html>
